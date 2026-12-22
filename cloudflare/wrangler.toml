@@ -1,0 +1,9 @@
+name = "flight-tracker-api"
+main = "worker.ts"
+compatibility_date = "2026-12-22"
+
+[vars]
+# Set to false to disable only the emergency Squawk analysis.
+ENABLE_SQUAWK = "true"
+# Optional comma-separated allowed frontend origins. "*" is public access.
+ALLOWED_ORIGINS = "*"

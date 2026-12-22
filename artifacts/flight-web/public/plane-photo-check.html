@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+  <head><meta charset="utf-8"><title>Temporary aircraft photo check</title></head>
+  <body>
+    <pre id="result">LOADING</pre>
+    <script>
+      (async () => {
+        const output = document.getElementById("result");
+        try {
+          const response = await fetch("https://api.planespotters.net/pub/photos/reg/A6-EDY", {
+            headers: { Accept: "application/json" },
+          });
+          const payload = await response.json();
+          const photo = payload.photos?.[0];
+          if (!response.ok || !photo) {
+            output.textContent = JSON.stringify({ status: response.status, photoCount: payload.photos?.length ?? 0 });
+            return;
+          }
+
+          const src = photo.thumbnail_large?.src || photo.thumbnail?.src;
+          const image = await new Promise((resolve) => {
+            const element = new Image();
+            element.onload = () => resolve({ loaded: true, width: element.naturalWidth });
+            element.onerror = () => resolve({ loaded: false });
+            element.src = src;
+          });
+          output.textContent = JSON.stringify({
+            status: response.status,
+            photographer: photo.photographer,
+            image,
+          });
+        } catch (error) {
+          output.textContent = JSON.stringify({ error: String(error) });
+        }
+      })();
+    </script>
+  </body>
+</html>

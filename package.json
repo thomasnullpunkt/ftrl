@@ -1,0 +1,17 @@
+{
+  "name": "workspace",
+  "version": "0.0.0",
+  "license": "MIT",
+  "scripts": {
+    "dev": "pnpm --filter @workspace/flight-web dev",
+    "build": "pnpm --filter @workspace/flight-web build",
+    "preview": "pnpm --filter @workspace/flight-web preview",
+    "typecheck": "pnpm --filter @workspace/flight-web typecheck"
+  },
+  "private": true,
+  "devDependencies": {
+    "prettier": "^3.8.3",
+    "typescript": "~5.9.3"
+  },
+  "type": "module"
+}
