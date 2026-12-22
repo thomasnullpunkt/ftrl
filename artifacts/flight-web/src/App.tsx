@@ -34,11 +34,22 @@ function Router() {
 }
 
 function App() {
+  // Vite normally supplies /ftrl/ through BASE_URL on GitHub Pages.
+  // Keep a runtime fallback if the build was produced with the default "/" base.
+  const configuredBase = import.meta.env.BASE_URL?.replace(/\/$/, "") || "";
+  const basePath =
+    configuredBase ||
+    (typeof window !== "undefined" &&
+    (window.location.pathname === "/ftrl" ||
+      window.location.pathname.startsWith("/ftrl/"))
+      ? "/ftrl"
+      : "");
+
   return (
     <QueryClientProvider client={queryClient}>
       <UnitSystemProvider>
         <TooltipProvider>
-          <WouterRouter base={import.meta.env.BASE_URL?.replace(/\/$/, "")}>
+          <WouterRouter base={basePath}>
             <Router />
           </WouterRouter>
           <Toaster />
